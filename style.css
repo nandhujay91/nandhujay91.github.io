@@ -1302,7 +1302,7 @@ footer {
     border-top: 3px solid var(--blue);
 }
 
-.rag-flow-label {
+.project-card .project-visual .rag-flow-label {
     color: var(--primary);
     font-size: 10px;
     font-weight: 700;

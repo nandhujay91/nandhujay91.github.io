@@ -292,6 +292,7 @@
     <div class="project-grid">
 
         
+
 <!-- ENTERPRISE RAG PLATFORM -->
 
 <article class="project-card">
@@ -304,41 +305,78 @@
 
     <p>
         Built an end-to-end Retrieval-Augmented Generation (RAG)
-        application using Amazon UK customer support documentation.
-        The system retrieves relevant information using semantic
-        and keyword search and generates context-grounded answers
-        with source references.
+        application using official Amazon UK customer support
+        documentation. The system combines semantic and keyword
+        search to retrieve relevant information and generate
+        context-grounded answers with source references.
     </p>
+
+    <!-- RAG ARCHITECTURE -->
 
     <div class="project-visual rag-visual">
 
-        <div class="visual-heading">RAG PIPELINE ARCHITECTURE</div>
+        <div class="visual-heading">
+            ENTERPRISE RAG ARCHITECTURE
+        </div>
+
+        <!-- OFFLINE DOCUMENT INGESTION -->
+
+        <p class="rag-flow-label">
+            1. OFFLINE DOCUMENT INGESTION
+        </p>
 
         <div class="workflow">
-            <span>HTML Documents</span>
+            <span>Amazon UK HTML</span>
+            <i>→</i>
+            <span>Document Loading</span>
             <i>→</i>
             <span>Chunking</span>
-            <i>→</i>
-            <span>Embeddings</span>
-            <i>→</i>
-            <span>PostgreSQL</span>
         </div>
+
+        <div class="workflow">
+            <span>Embedding Generation</span>
+            <i>→</i>
+            <span>PostgreSQL + pgvector</span>
+            <i>+</i>
+            <span>Full-Text Index</span>
+        </div>
+
+        <div class="rag-divider"></div>
+
+        <!-- ONLINE QUESTION ANSWERING -->
+
+        <p class="rag-flow-label">
+            2. ONLINE QUESTION ANSWERING
+        </p>
 
         <div class="workflow">
             <span>User Question</span>
             <i>→</i>
+            <span>FastAPI</span>
+            <i>→</i>
             <span>Hybrid Retrieval</span>
+        </div>
+
+        <div class="workflow">
+            <span>RRF + Relevance Filtering</span>
             <i>→</i>
-            <span>Qwen LLM</span>
+            <span>Retrieved Context</span>
+        </div>
+
+        <div class="workflow">
+            <span>Ollama – Qwen2.5</span>
             <i>→</i>
-            <span>Answer</span>
+            <span>Grounded Answer + Sources</span>
         </div>
 
         <div class="visual-caption">
-            Document ingestion, hybrid retrieval and grounded answer generation
+            Separate ingestion and query workflows using a shared
+            PostgreSQL document store.
         </div>
 
     </div>
+
+    <!-- BUSINESS VALUE -->
 
     <p class="project-value">
         <strong>Business value:</strong>
@@ -347,34 +385,42 @@
         without manually searching multiple help pages.
     </p>
 
+    <!-- EVALUATION RESULTS -->
+
     <p class="project-value">
         <strong>Retrieval evaluation:</strong>
         Precision@5: 76.67% · Recall@5: 93.33%
         across 6 manually labelled evaluation questions.
+        These metrics measure retrieval performance, not LLM answer accuracy.
     </p>
+
+    <!-- TECHNOLOGY STACK -->
 
     <div class="project-tags">
         <span>Python</span>
         <span>FastAPI</span>
         <span>PostgreSQL</span>
         <span>pgvector</span>
+        <span>Full-Text Search</span>
         <span>Sentence Transformers</span>
         <span>LangChain</span>
         <span>Ollama</span>
         <span>Qwen2.5</span>
         <span>SQLAlchemy</span>
         <span>Pytest</span>
+        <span>Structlog</span>
     </div>
+
+    <!-- GITHUB LINK -->
 
     <a class="project-link"
        href="https://github.com/nandhujay91/enterprise-rag-platform"
-       target="_blank" rel="noopener noreferrer">
+       target="_blank"
+       rel="noopener noreferrer">
         View source code on GitHub ↗
     </a>
 
 </article>
-
-
 
         <!-- FRAUD DETECTION -->
 

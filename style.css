@@ -1292,3 +1292,26 @@ footer {
         gap: 12px;
     }
 }
+
+
+/* =========================================
+   RAG PROJECT ARCHITECTURE
+========================================= */
+
+.rag-visual {
+    border-top: 3px solid var(--blue);
+}
+
+.rag-flow-label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 14px 0 10px;
+}
+
+.rag-divider {
+    border-top: 1px solid var(--border);
+    margin: 18px 0;
+}
+
